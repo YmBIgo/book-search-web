@@ -1,0 +1,1702 @@
+{
+  "id": "025bdb54-e671-4826-bb63-d834a8f6679a",
+  "name": "法律をLean 4で検証するとは、何をすることなのか",
+  "description": "法律をLean 4で検証するとは、何をすることなのか",
+  "segmentIds": [],
+  "conceptIds": [],
+  "conceptOriginal": [],
+  "conceptShort": [],
+  "children": [
+    {
+      "id": "0e598b57-8fb8-41f1-9671-2531a02c235d",
+      "name": "Formal Verification of Legal Representations",
+      "description": "The role and limits of Lean 4 when checking proofs based on formalized legal text, data, and definitions.",
+      "segmentIds": [
+        "0"
+      ],
+      "conceptIds": [],
+      "conceptOriginal": [],
+      "conceptShort": [],
+      "children": [
+        {
+          "id": "0987d84a-dcc7-4cab-847a-bb8aa9fc639f",
+          "name": "Lean 4’s Kernel Check",
+          "description": "Lean 4’s kernel checks whether a submitted proof follows from the file’s definitions and axioms; it does not establish that the formal statement expresses the user’s intended meaning.",
+          "segmentIds": [
+            "0",
+            "2",
+            "7"
+          ],
+          "conceptIds": [
+            "6f8d8bc0-8f37-4080-974e-34f9a2582a5d",
+            "06d3da71-d880-4e7c-a65a-095c627b1b92",
+            "d84e9f9b-8598-402e-bfbb-8bd7796f2982",
+            "6c59f661-fdf8-4989-8c9b-4f02cb39b918",
+            "a127a77a-8aaf-430d-bdf0-3a410e5caeeb"
+          ],
+          "conceptOriginal": [
+            "カーネルが証明を受理した文は、ファイル内の定義と公理（証明なしに前提として認める文）から証明された文である[9]。\n\nカーネルの点検の対象に、証明された文が利用者の意図した内容を表しているかどうかは含まれない。公式リファレンスの著者は冒頭で、Leanで確定できる事柄を、文が証明されるかどうかに限定している[10]。文が意図どおりの内容かどうかは、Leanでは確定できないと著者は明記した[10]。利用者は、記法や定義を含めて、文の内容を自分の意図と照合するよう求められている[9]。",
+            "Leanのカーネルが点検するのは、内的な正当化に相当する部分である。",
+            "Leanのカーネルが点検する証明は演繹であり、単調性がある。",
+            "Leanで点検できるのは、四つ目の問いだけである。",
+            "Leanの公式リファレンスによれば、証明が依存する公理は#print axiomsという命令で確認できる[146]。"
+          ],
+          "conceptShort": [
+            "Lean’s kernel verifies that a statement follows from file definitions and axioms, but users must check whether its notation and definitions express their intended meaning.",
+            "Lean’s kernel checks the part corresponding to internal justification.",
+            "Proofs checked by Lean’s kernel are deductive and monotonic.",
+            "Lean can check only the fourth of the five questions.",
+            "Lean’s official reference says `#print axioms` reveals which axioms a proof depends on [146]."
+          ],
+          "children": []
+        },
+        {
+          "id": "f27841e2-a9ab-4c41-8e1c-eec602bf2ec5",
+          "name": "Three Stages in Claiming a Legal Error",
+          "description": "A legal-error claim involves formalizing legal text, deriving a conclusion from that formalization, and evaluating whether the conclusion represents an error. Lean checks the derivation, while the other judgments require interpretation. Greater precision in checking a property cannot establish that a law is wrong if the checked property does not correspond to legal error.",
+          "segmentIds": [
+            "0",
+            "1",
+            "7"
+          ],
+          "conceptIds": [
+            "ea6e6411-ce07-442a-b801-e3d0de210bb4",
+            "b702aeb2-2d64-4a99-bd3d-4b145fcaf99f",
+            "a1923a9c-3c24-499e-83fe-de4080174a77"
+          ],
+          "conceptOriginal": [
+            "法令について誤りを主張するには、カーネルの点検のほかに二つの段階が必要になる。全体は次の三つの段階である。\n\n条文を、Leanが受け付けるデータと定義に書き換える段階。書き換える作業を形式化と呼ぶ。\n\nデータと定義から結論を導く段階。\n\n導かれた結論を、法令の誤りと評価する段階。",
+            "検査の精度を高めても、検査の対象に選んだ性質が法令の誤りと対応していなければ、誤りの有無は判定できない。二つの例から判断できるのは二種類の誤判定が実在することだけであり、発生する頻度は判断できない。",
+            "「法律をLean 4で検証した」という報告で確認できるのは、形式化されたデータと定義から結論が導かれることである。条文がデータに正しく書き換えられたかどうかと、導かれた不一致が法令の誤りかどうかは、人やLLMが判断している。"
+          ],
+          "conceptShort": [
+            "Assessing whether a law is erroneous requires formalizing it in Lean, deriving a conclusion, and then judging whether that conclusion indicates an error.",
+            "Even a precise test cannot detect legal errors unless its target property matches them; the examples establish two kinds of misclassification but not their frequency.",
+            "A report that a law was verified in Lean 4 establishes conclusions from formalized data and definitions, but people or LLMs must judge whether the text was encoded correctly and whether any mismatch indicates a legal error."
+          ],
+          "children": []
+        },
+        {
+          "id": "9640e59e-bc57-428f-a12e-2c846a2ad741",
+          "name": "Limits of Proving Formalization Is Faithful",
+          "description": "Lean cannot establish that a formalization faithfully represents a statute without relying on formal definitions of the statute’s meaning; people must still assess whether those definitions capture the law.",
+          "segmentIds": [
+            "0",
+            "2"
+          ],
+          "conceptIds": [
+            "1b4287d1-af9e-4f58-88b2-44d34744d463",
+            "32ffdb57-a920-4bdd-9537-719ba65ada8e"
+          ],
+          "conceptOriginal": [
+            "第一の段階の正しさを、Leanで証明し尽くすことはできない。形式化が条文の意味と一致することを証明するには、条文の意味を先に数式で定義しなければならない。定義した数式が条文の意味を表しているかどうかは、再び人が照合することになる。照合を証明に置き換えようとすると、同じ問題が一段ずつ繰り返される。",
+            "別の読み方による証明では、同じ情報が二度利用されている。甲法の第8条を参照していると解釈できる参照があり、甲法には第8条がなく、乙法には第8条があるとする（創作例）。乙法を選んで第8条の存在を証明すると、証明は正しい。しかし、乙法を選んだ理由も、第8条が存在することだった。条文が本来指していた先が乙法であるという独立の根拠は、追加されていない。"
+          ],
+          "conceptShort": [
+            "Lean cannot fully prove that a formalization matches a law’s meaning, since its definitions must themselves be checked by people, repeating the same issue at each level.",
+            "An alternative interpretation reuses the existence of Article 8 to select the statute that contains it, so the proof lacks independent support that the reference was intended to point to that statute."
+          ],
+          "children": [
+            {
+              "id": "8e09b20f-cc52-48fe-b233-86c3d7eb241f",
+              "name": "Hart’s Core and Penumbra of Legal Terms",
+              "description": "Hart distinguishes clear central applications of a term from borderline cases open to dispute, illustrating why ordinary legal language may not classify every case conclusively.",
+              "segmentIds": [
+                "3",
+                "4"
+              ],
+              "conceptIds": [
+                "1921f6cc-7521-4ac8-8dd6-1f0b8d026d15",
+                "3f1cae96-ccae-41af-84ab-9b71d7e2be17",
+                "4f06f53a-3f6b-448b-967f-ff7614bc8843"
+              ],
+              "conceptOriginal": [
+                "ハートは、語には適用に疑いのない中心の部分と、議論の余地がある周辺の部分があると論じた[65]。",
+                "法的推論の実験システムHELIC-IIは、条文を規則として演繹する推論と、過去の判例から類似の事例を検索する推論を組み合わせた[84]。システムの説明によれば、法律の規則には定義の曖昧な用語が含まれるので、判例の検索が必要になる[84]。",
+                "アレンによれば、統一売買法65条の文面には、「ならば」と「場合に限り」の読み方の組み合わせが8通りある[87]。"
+              ],
+              "conceptShort": [
+                "Hart argued that words have clear central cases and debatable peripheral cases of application.",
+                "HELIC-II combines deduction from statutory rules with case retrieval because legal rules contain ambiguous terms.",
+                "Allen identified eight possible readings of the conjunctions “if” and “only if” in section 65 of the Uniform Sales Act."
+              ],
+              "children": []
+            },
+            {
+              "id": "bbb06a1d-891f-46d6-96c1-6f802dc78912",
+              "name": "Abstract Standards in Legislation",
+              "description": "Standards such as reasonable care are used when varied conduct cannot be captured by a measurable rule. Their application leaves room for evaluation in particular cases.",
+              "segmentIds": [
+                "3"
+              ],
+              "conceptIds": [
+                "0b801773-a08a-481f-a409-bb9dd486f58e"
+              ],
+              "conceptOriginal": [
+                "抽象的な基準は立法の技術の重要な部分である[67]。"
+              ],
+              "conceptShort": [
+                "Abstract standards are an important part of legislative technique."
+              ],
+              "children": []
+            },
+            {
+              "id": "9cf229f4-0aa6-47e3-9082-0f7c56b564b8",
+              "name": "Explicit Human Judgment in a Lean Definition",
+              "description": "A formalization can explicitly return a result indicating that human judgment is required instead of supplying a substantive answer. A theorem about such an implementation establishes only what that implementation does.",
+              "segmentIds": [
+                "3"
+              ],
+              "conceptIds": [
+                "6dae0212-c103-48e1-ad53-41345380acd1"
+              ],
+              "conceptOriginal": [
+                "Leanでも、判断を保留する定義は記述できる。"
+              ],
+              "conceptShort": [
+                "Lean can express definitions that leave a judgment undecided."
+              ],
+              "children": []
+            },
+            {
+              "id": "5fd54c60-1134-475d-9bb9-1955e57e9e88",
+              "name": "Rule-Following as Practice",
+              "description": "Wittgenstein distinguishes following a rule in practice from merely believing that one follows it. The possibility of competing interpretations does not mean every interpretation is equally valid.",
+              "segmentIds": [
+                "3"
+              ],
+              "conceptIds": [
+                "1ba8b54d-0537-4159-bf34-7c28788a079f"
+              ],
+              "conceptOriginal": [
+                "202節によれば、規則に従うことは実践であり、従っていると信じることは従うことと同じではない[83]。"
+              ],
+              "conceptShort": [
+                "Section 202 distinguishes the practice of following a rule from merely believing that one follows it."
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "9a2548a5-297e-4420-914b-fe9dbeeb5f0b",
+          "name": "Additional Assurance Attributed to Lean 4",
+          "description": "Lean 4’s additional assurance concerns general guarantees about checking programs or proposed institutional amendments, not whether legal text was formalized correctly or a finding is legally erroneous.",
+          "segmentIds": [
+            "0",
+            "4",
+            "7"
+          ],
+          "conceptIds": [
+            "1d6c6b56-f54a-4c12-8d3d-b286db0bba1d",
+            "8af04460-7eb8-41d6-977e-341d1a57abec",
+            "d72aa831-3d6c-4bba-9813-eda04c8d229d",
+            "f3e5f9bd-4e0c-4d00-86a2-94a7f34ac0fc",
+            "98f297fd-afb5-4eca-b0d0-514e5e846f7f"
+          ],
+          "conceptOriginal": [
+            "参照先の照合だけならLean 4は不要であり、Lean 4で追加されるのは、検査プログラムや制度の改正案についての一般的な保証である。",
+            "技術文書によれば、開発者はrefs_soundという定理を証明している[12]。定理の内容は、照合に通った参照では、番号どおりの条・項・号が削除されずに条文のデータの中にある、というものである[12]。",
+            "検査の結果についての主張は、次の三つに区分できる。\n\n今日のデータについて、プログラムが合格と表示した。\n\n今日のデータについて、定義した検査が合格を返すことを、機械で証明した。\n\nどんなデータについても、検査が合格を返したなら、別に定義した存在の条件が成立することを証明した。\n\nrefs_soundは、第三の主張に相当する。",
+            "第三の主張にも、保証されない事柄が三つある。第一に、「合格なら存在する」という保証から、「存在するなら合格する」という保証は導けない。不合格の原因が証拠の作成の失敗である場合、不合格から不存在は導けない。第二に、参照の一覧に漏れがないことは保証されない。入力を作成するプログラムが参照を一件抽出し損ねても、それ以外の全件の証明は以前と同じに通る。第三に、定理の結論に記された「存在」の定義が、検査と同じ誤解に基づいていれば、定理は正しくても目的に適合しない。省略された範囲に架空の枝番号が通るという報告は、定義についての例である[42]。",
+            "Leanで追加されるのは、検査プログラムや制度の改正案についての一般的な定理を、第三者が再び点検できる形で提供することである。"
+          ],
+          "conceptShort": [
+            "Lean 4 is unnecessary for checking cited provisions and instead provides broader guarantees about the checking program and proposed legal amendments.",
+            "The Lean theorem refs_sound proves that every accepted reference points to a numbered statutory provision retained in the legal-text data.",
+            "Verification claims range from a program passing current data to a general theorem, and refs_sound makes the strongest, third kind of claim.",
+            "Even a general theorem like refs_sound does not guarantee completeness, reject all false references, or ensure that its definition matches the intended goal.",
+            "Lean adds generally applicable theorems about inspection programs or proposed institutional changes in a form that others can recheck."
+          ],
+          "children": []
+        },
+        {
+          "id": "eb360c00-3fe7-4ab8-ae78-6e6ef5ef25b4",
+          "name": "Formalization of Legal Rules and Case Adjudication",
+          "description": "Formal representations of legal rules, case facts, judicial reasoning, and decisions. The results of such representations depend on choices about how these elements are modeled.",
+          "segmentIds": [
+            "2"
+          ],
+          "conceptIds": [],
+          "conceptOriginal": [],
+          "conceptShort": [],
+          "children": [
+            {
+              "id": "26117999-5832-4995-9685-4dab45f3240b",
+              "name": "Rule Conflicts and Case-Specific Facts",
+              "description": "Rules that appear to conflict do not necessarily derive contradictory outcomes on their own. Whether they conflict in a case depends on the facts supplied and on how those facts satisfy the rules.",
+              "segmentIds": [
+                "2"
+              ],
+              "conceptIds": [
+                "47936792-dc5d-464f-ade2-59ee8348ecf0"
+              ],
+              "conceptOriginal": [
+                "二つの規則だけを入力した段階では、矛盾は導かれない。"
+              ],
+              "conceptShort": [
+                "The two rules alone do not yield a contradiction."
+              ],
+              "children": []
+            },
+            {
+              "id": "d75389d9-6125-441b-844e-922d47951871",
+              "name": "Alternative Formalizations of Termination Rights",
+              "description": "A legal phrase such as “may terminate” can be modeled as a single condition or as separate questions about whether a right arises and whether exercising it is permitted. The formalizer’s choice affects which legal distinctions the representation can express.",
+              "segmentIds": [
+                "2"
+              ],
+              "conceptIds": [
+                "d5122faf-edaa-426c-9c58-a6d38b97ed31"
+              ],
+              "conceptOriginal": [
+                "not found"
+              ],
+              "conceptShort": [
+                "not found"
+              ],
+              "children": []
+            },
+            {
+              "id": "dec2578a-ae3c-4a99-b453-ee17d8743514",
+              "name": "Comparing Reasons and Judgment Outcomes",
+              "description": "Formal descriptions can reach the same conclusion while differing in the intermediate reasons that support it. Comparing only final outcomes may conceal differences in reasoning; procedural rules can also treat a judgment’s conclusion and reasons differently.",
+              "segmentIds": [
+                "2",
+                "3",
+                "6"
+              ],
+              "conceptIds": [
+                "2508fc33-838b-4c7e-ba93-8a612c8b1061",
+                "ffa2e1c3-a07f-4b8b-892b-aed227b190d4",
+                "cf560ccb-acc2-4a44-8f5a-6f1ce41e2e95",
+                "602465c8-5260-4a53-9c59-1c25af14a3c2"
+              ],
+              "conceptOriginal": [
+                "結論がすべての組み合わせで一致することを証明しても、二つの記述が同じ構成を表していることは保証されない。",
+                "民事訴訟法にも、結論と理由を区別する規定がある。",
+                "結論に到達した理由は、設計しなければ保存されない。",
+                "結論を導く証明が存在しても、不利益を受ける人に理由が示されたことにはならない。"
+              ],
+              "conceptShort": [
+                "Showing that conclusions agree across all combinations does not establish that two descriptions encode the same construction.",
+                "The Code of Civil Procedure also distinguishes conclusions from reasons.",
+                "The reasoning behind a conclusion is not preserved unless it is deliberately designed to be preserved.",
+                "Even when a proof supports a conclusion, it does not mean the affected person was given the reason."
+              ],
+              "children": []
+            },
+            {
+              "id": "6a2a76e0-95c6-487a-a67f-6204e2068998",
+              "name": "Burden of Proof and Unknown Facts",
+              "description": "The allocation of the burden of proof determines which party is disadvantaged when a fact remains unknown. Formalizations that agree when facts are known can produce different outcomes when a fact has not been established.",
+              "segmentIds": [
+                "2"
+              ],
+              "conceptIds": [
+                "e858682a-c108-4d1b-9d33-60f67962bb2e",
+                "41636afc-6721-41da-985a-004746923231"
+              ],
+              "conceptOriginal": [
+                "証明責任の配分も、条文の文面からは判断できない。",
+                "「特段の事情が証明されていない」という状態と、「特段の事情がないことが証明された」という状態は別である。"
+              ],
+              "conceptShort": [
+                "The allocation of the burden of proof cannot be determined from statutory wording alone.",
+                "Failure to prove special circumstances is distinct from proving that no special circumstances exist."
+              ],
+              "children": []
+            },
+            {
+              "id": "05812627-6703-48b0-9de7-8a10b70eb24e",
+              "name": "Fact-Finding as an Input to Formalized Rules",
+              "description": "Facts supplied to formalized legal rules are values reached after judicial assessment of claims and evidence. Formalizing rules does not itself perform the court’s fact-finding.",
+              "segmentIds": [
+                "2",
+                "6"
+              ],
+              "conceptIds": [
+                "b8511dcd-bced-427b-8f70-5138ec04b984",
+                "1fc91a66-d8bf-49fc-973b-c0b679c0074a",
+                "3a93fada-9d88-426e-83f5-56efd04c6401"
+              ],
+              "conceptOriginal": [
+                "形式化された規則に入力される事実は、裁判官の評価を経たあとの値である。",
+                "推計した値が、個人の債務の根拠にされた事件もある。",
+                "正しく実装された規則でも、入力される事実が遅れれば、支給額は誤る。"
+              ],
+              "conceptShort": [
+                "Facts supplied to formalized rules are values already assessed by a judge.",
+                "In one case, an estimated value was used as the basis for an individual’s debt.",
+                "Even correctly implemented rules can produce incorrect benefit amounts when input facts arrive late."
+              ],
+              "children": []
+            },
+            {
+              "id": "57781ae1-9620-4eeb-b022-d57acc74f6fc",
+              "name": "PROLEG Representation of Rules and Exceptions",
+              "description": "PROLEG represents principal rules as effects derived from conditions and represents exceptions as exceptional circumstances. Its reported scope includes the inference stage from recognized facts to a judgment, rather than the preceding fact-finding stage.",
+              "segmentIds": [
+                "2"
+              ],
+              "conceptIds": [
+                "62b4c384-31ed-44ef-b28d-571e6537ccd8"
+              ],
+              "conceptOriginal": [
+                "PROLEGでは、原則の規則を「効果⇐要件」の形式で記述し、例外を「例外事由」の形式で記述する[56]。"
+              ],
+              "conceptShort": [
+                "In PROLEG, default rules are expressed as effects following from requirements, while exceptions are stated as exception conditions."
+              ],
+              "children": []
+            },
+            {
+              "id": "e909f0fc-579e-43ac-9057-7ab8e0d87b47",
+              "name": "Conditional Duties Triggered by Violations",
+              "description": "A contrary-to-duty obligation applies when another duty has been violated. Formalizing such a rule represents the legal consequence of a breach rather than assuming compliance.",
+              "segmentIds": [
+                "3"
+              ],
+              "conceptIds": [
+                "a1c8368c-f464-4adf-a82b-7958d81cd97a"
+              ],
+              "conceptOriginal": [
+                "公職選挙法の罰則は、表示義務への違反を条件とする規定の例である。"
+              ],
+              "conceptShort": [
+                "Penalties under the Public Offices Election Act illustrate provisions that apply when display requirements are violated."
+              ],
+              "children": []
+            },
+            {
+              "id": "2d66d1ef-39c1-4e1f-b34d-a924e4f29074",
+              "name": "Statutory Deeming and Its Scope",
+              "description": "A statute may direct that something be treated as something else for a specified legal purpose. A formalization must preserve that scope rather than extend the deeming rule to unrelated purposes.",
+              "segmentIds": [
+                "3"
+              ],
+              "conceptIds": [
+                "8ca34f67-c837-487f-9491-4ee37bafcd2a"
+              ],
+              "conceptOriginal": [
+                "刑法245条は、「この章の罪については、電気は、財物とみなす」と定めている[62]。"
+              ],
+              "conceptShort": [
+                "Article 245 of the Penal Code treats electricity as property for offenses in that chapter."
+              ],
+              "children": []
+            },
+            {
+              "id": "e92982f7-1ab4-424b-bdab-2b5050ef7986",
+              "name": "Missing Conditions Do Not Imply Their Negation",
+              "description": "A rule stating that A implies B does not by itself establish that not-A implies not-B. Treating unrecorded facts as false is a modeling choice, not an inherent property of Lean.",
+              "segmentIds": [
+                "3"
+              ],
+              "conceptIds": [
+                "9c25372a-0b7e-486e-ae40-931cad729e75"
+              ],
+              "conceptOriginal": [
+                "「AならばB」という規則は、「AでなければBでない」という内容を含まない。"
+              ],
+              "conceptShort": [
+                "A rule stating “if A, then B” does not imply that B is false whenever A is false."
+              ],
+              "children": []
+            },
+            {
+              "id": "733dbab6-5be7-40a2-a198-e9f2be9ed82b",
+              "name": "Equity and Correction of General Law",
+              "description": "Aristotle describes equity as correcting a general law for a particular case where the law cannot be applied correctly as written, supplying what the legislator would have prescribed had the case been foreseen.",
+              "segmentIds": [
+                "3"
+              ],
+              "conceptIds": [
+                "621e9f7d-0e13-4fb2-b94a-9dac0bcc197b"
+              ],
+              "conceptOriginal": [
+                "アリストテレスは、法を個別の事例に応じて補正することを衡平と呼んだ[76]。"
+              ],
+              "conceptShort": [
+                "Aristotle called equity the adjustment of law to the particular circumstances of a case."
+              ],
+              "children": []
+            },
+            {
+              "id": "3256b953-561a-4e10-b623-d962f6c5f109",
+              "name": "Formalization of Legal Argument and Justification",
+              "description": "Formal approaches can represent the justification of legal interpretations and compare arguments through logical relations. Logical derivation alone does not determine which premise should be revised when a conclusion is unacceptable.",
+              "segmentIds": [
+                "4"
+              ],
+              "conceptIds": [
+                "fe4d53e0-334f-4204-93c5-fbe680f64049",
+                "dc65c463-dffd-4a2a-ad4f-40be15b64085",
+                "6db87507-e93e-4da8-a051-195ce0a8aa1a"
+              ],
+              "conceptOriginal": [
+                "角田篤泰は2000年の論文で、平井宜雄の「良い法律論」の要件を形式論理で分析した[89]。角田は、解釈を発想する過程と正当化する過程を区別し、正当化の過程を形式化の対象にした[89]。",
+                "平井のいう反論可能性の大きさは、命題のあいだの論理的な含意による順序として定義されている[89]。",
+                "導出の結論が受け入れがたい場合に、どの前提を修正するかは、論理だけでは確定しない。「前提から結論が導かれる」と「結論は望ましくない」の二つから、「結論は偽である」は導けない。結論を否定する独立の根拠がある場合でも、事実の認定、解釈、条文のどれを修正するかの検討が必要になる。証明には、同時には維持できない複数の約束を明示する価値がある。"
+              ],
+              "conceptShort": [
+                "In 2000, Atsuyasu Tsunoda formalized parts of Yoshio Hirai’s criteria for good legal argument, focusing on justification rather than generating interpretations.",
+                "Hirai’s degree of contestability is defined as an ordering based on logical entailment between propositions.",
+                "Logic alone cannot determine which premise to revise when a conclusion is undesirable, but proofs can clarify commitments that cannot all be maintained."
+              ],
+              "children": []
+            },
+            {
+              "id": "9d9800eb-18ca-41f8-ad81-be72a1a70008",
+              "name": "Formal Analysis of Benefit-Cliff Reforms",
+              "description": "Formal models can expose benefit cliffs, compare alternative reforms, and derive properties of proposed benefit plans. The model can establish mathematical consequences of stated requirements, but does not by itself choose among the resulting policy trade-offs.",
+              "segmentIds": [
+                "5"
+              ],
+              "conceptIds": [
+                "43c4e5bd-2e49-4e75-b56d-3a0efdd660db"
+              ],
+              "conceptOriginal": [
+                "所得が99,999円から10万円に増加したとき、総額は109,999円から100,000円に減少する。"
+              ],
+              "conceptShort": [
+                "When income rises from 99,999 yen to 100,000 yen, the total falls from 109,999 yen to 100,000 yen."
+              ],
+              "children": [
+                {
+                  "id": "ae6b45d0-2e0b-4f16-b427-e48c9e60f14f",
+                  "name": "Alternative Reforms for Eliminating a Benefit Reversal",
+                  "description": "A reduction plan that tapers benefits above a threshold and a supplement plan that preserves lower-income benefits and fills the difference above a threshold can both eliminate a decrease in total amount as income rises. They nevertheless produce different outcomes for recipients.",
+                  "segmentIds": [
+                    "5"
+                  ],
+                  "conceptIds": [
+                    "d70e7e74-dcab-4eb1-a22e-c734beb15ffb"
+                  ],
+                  "conceptOriginal": [
+                    "同じ注文から、異なる改正案が導かれる。"
+                  ],
+                  "conceptShort": [
+                    "The same order leads to different amendment proposals."
+                  ],
+                  "children": [
+                    {
+                      "id": "bc9491af-3234-40ff-8778-7d61ff3586f7",
+                      "name": "Upper-Envelope Formula for the Supplement Plan",
+                      "description": "If D(x) is the original total amount at income x, the supplement plan's total U(x) is the maximum of D(y) over all incomes y no greater than x. This formula generalizes the plan beyond the particular example table.",
+                      "segmentIds": [
+                        "5"
+                      ],
+                      "conceptIds": [
+                        "99f6cffc-ae89-4d42-931a-2ecb44298bff"
+                      ],
+                      "conceptOriginal": [
+                        "not found"
+                      ],
+                      "conceptShort": [
+                        "not found"
+                      ],
+                      "children": []
+                    },
+                    {
+                      "id": "0a075dfc-d399-4cf0-8909-3202198ab440",
+                      "name": "Minimality of the Supplement Plan",
+                      "description": "Among plans that avoid reducing anyone's total amount and eliminate reversals, the supplement plan has the smallest total at every income. Any eligible plan must be nondecreasing and at least as large as the original total, so it must be at least as large as the maximum original total at lower incomes.",
+                      "segmentIds": [
+                        "5"
+                      ],
+                      "conceptIds": [
+                        "9d04deef-7b9d-4a32-89b7-23477e07b544"
+                      ],
+                      "conceptOriginal": [
+                        "上乗せ案は、誰の総額も減額せずに逆転を解消する案のなかで、どの所得でも総額が最小である。"
+                      ],
+                      "conceptShort": [
+                        "Among proposals that eliminate the reversal without reducing anyone’s total, the top-up proposal yields the lowest total at every income level."
+                      ],
+                      "children": []
+                    },
+                    {
+                      "id": "fafbb866-63e2-4cf4-b17b-d3be1e204520",
+                      "name": "Incompatibility of Three Budget and Benefit Commitments",
+                      "description": "The commitments to reduce nobody's total amount, eliminate reversals, and avoid increasing benefit expenditure cannot all be met when some income group requires a supplement. The supplement plan's minimality means any plan meeting the first two commitments must be at least as large where a supplement is required.",
+                      "segmentIds": [
+                        "5"
+                      ],
+                      "conceptIds": [
+                        "339d64d2-0ed3-43cc-8933-16206d32fcdd"
+                      ],
+                      "conceptOriginal": [
+                        "上乗せ案の最小性から、三つの約束が同時には成立しないことが導かれる。"
+                      ],
+                      "conceptShort": [
+                        "The top-up proposal’s minimality shows that the three commitments cannot all be met at once."
+                      ],
+                      "children": []
+                    },
+                    {
+                      "id": "f9e692b9-c0a0-4234-b2ff-ce3de472dc15",
+                      "name": "Strict Increase Conflicts with Tapering Benefits to Zero",
+                      "description": "Requiring total amount to increase whenever income increases is stricter than requiring it merely not to decrease. With one-yen income increments, strict increase requires at least a one-yen rise each time, which prevents benefits from decreasing and is incompatible with tapering them to zero at higher incomes.",
+                      "segmentIds": [
+                        "5"
+                      ],
+                      "conceptIds": [
+                        "b6e060d2-7fe0-45ff-a8ca-862365a34024"
+                      ],
+                      "conceptOriginal": [
+                        "高い所得で給付を0円まで縮小する制度とは、両立しない。"
+                      ],
+                      "conceptShort": [
+                        "This is incompatible with a system that reduces benefits to zero at high incomes."
+                      ],
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "bfdb6d3c-ad06-4275-823c-2c228ebea3a1",
+                  "name": "Finite Computation and Z3 Checks of Benefit Plans",
+                  "description": "The example checks incomes from zero to 200,000 yen in one-yen increments and also uses Z3 to ask the question without an upper bound on income. The original scheme has a counterexample at 99,999 yen, while the two reform plans have no case satisfying the condition that total amount decreases. These checks do not require Lean.",
+                  "segmentIds": [
+                    "5"
+                  ],
+                  "conceptIds": [
+                    "3afc5de9-49d5-4024-a381-87e2f7a2ffd9"
+                  ],
+                  "conceptOriginal": [
+                    "ここまでの検査に、Leanは必要ない。"
+                  ],
+                  "conceptShort": [
+                    "Lean is not needed for the checks conducted so far."
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "2164106b-3710-4652-bc33-d262071779bb",
+              "name": "Interpretive Control Through Code Translation",
+              "description": "Translating statutory text into code can constrain users’ available actions even when the translator has no legal authority. A system may apply only the translator’s chosen interpretation, while cases excluded at entry may never be tested.",
+              "segmentIds": [
+                "6"
+              ],
+              "conceptIds": [
+                "9e1672e3-e73e-487a-b57a-1dcebab3fda8"
+              ],
+              "conceptOriginal": [
+                "この制度では、書き換えた人が選んだ解釈だけが適用される。"
+              ],
+              "conceptShort": [
+                "Under this system, only the interpretation chosen by the person who rewrote it takes effect."
+              ],
+              "children": [
+                {
+                  "id": "ca87554e-4fb8-4434-a63e-f68f62063525",
+                  "name": "Exclusion from Testing",
+                  "description": "Testing only cases from people able to submit well-formed data can omit claims excluded at a system’s entry point. The resulting test cases may not reveal how the system affects people unable to pass that entry point.",
+                  "segmentIds": [
+                    "6"
+                  ],
+                  "conceptIds": [
+                    "bc9c1279-c9fe-45d0-8e6b-a3b3cb3fbdf5"
+                  ],
+                  "conceptOriginal": [
+                    "整ったデータを提出できた人の事例だけで検証すると、入口で除外された請求は検証に現れない。"
+                  ],
+                  "conceptShort": [
+                    "Testing only cases with well-structured submitted data misses claims filtered out at the outset."
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "e5d8ed18-7327-4ed2-95ab-1cdfd895ff2b",
+              "name": "Formalization as a Means of Contestation",
+              "description": "Making a calculation procedure public can let citizens test its result with their own cases and try to refute it. Whether formalization constrains options or enables challenge depends on how it is disclosed and on the routes available for redress.",
+              "segmentIds": [
+                "6"
+              ],
+              "conceptIds": [
+                "074c7d45-18b3-4595-8037-21be9c717c32"
+              ],
+              "conceptOriginal": [
+                "形式化が選択肢を限定するのか、反証の手段になるのかは、公開の形式と救済の経路によって異なる。"
+              ],
+              "conceptShort": [
+                "Whether formalization constrains choices or enables challenges depends on how it is disclosed and what remedies are available."
+              ],
+              "children": []
+            },
+            {
+              "id": "528541ba-670d-4b5d-b8c4-6c178a51bd0c",
+              "name": "Priority Between Statutory Text and Code",
+              "description": "When statutory text and its code representation conflict, governance arrangements must establish in advance which takes priority. This choice is connected to the role of formalized rules and the remedies available to users.",
+              "segmentIds": [
+                "6"
+              ],
+              "conceptIds": [
+                "499493ed-c609-482e-a45b-baac6bb4e547"
+              ],
+              "conceptOriginal": [
+                "法文とコードが食い違ったときにどちらを優先するかも、事前に定める必要がある。"
+              ],
+              "conceptShort": [
+                "The rules should specify in advance whether law or code prevails when they conflict."
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "00f485df-489b-4906-88de-dcfdd1060312",
+          "name": "Defeasible Legal Reasoning and Monotonic Proofs",
+          "description": "Legal conclusions can be defeasible: additional recognized facts may overturn a conclusion. Lean’s kernel checks deductive proofs monotonically; a procedure can nevertheless return different results for different fact inputs, and rule conflicts or priorities can be represented and assessed separately.",
+          "segmentIds": [
+            "2"
+          ],
+          "conceptIds": [
+            "789cb762-d636-4839-9181-3060e36f9789",
+            "d84e9f9b-8598-402e-bfbb-8bd7796f2982",
+            "177449f2-cfad-4648-aee0-f3d97a995ee7"
+          ],
+          "conceptOriginal": [
+            "前提が結論を支えていても、新しい情報によって支えが覆される推論は、defeasibleな推論と呼ばれる[57]。",
+            "Leanのカーネルが点検する証明は演繹であり、単調性がある。",
+            "取り消される推論は、Leanの中に記述できる。"
+          ],
+          "conceptShort": [
+            "Defeasible inference is reasoning whose support for a conclusion can be overturned by new information.",
+            "Proofs checked by Lean’s kernel are deductive and monotonic.",
+            "Defeasible reasoning can be represented in Lean."
+          ],
+          "children": []
+        },
+        {
+          "id": "3ba37652-94c4-46fd-bed4-824176c7126a",
+          "name": "Distinct Questions of Legal Correctness",
+          "description": "Legal verification involves multiple questions of correctness that need not coincide, including whether an interpretation is appropriate, whether it has judicial authority, whether a derivation is valid, and whether a decision retains effect. Passing a formal check settles only the question that the check addresses and does not define justice.",
+          "segmentIds": [
+            "2"
+          ],
+          "conceptIds": [
+            "6c59f661-fdf8-4989-8c9b-4f02cb39b918",
+            "ec2a9200-4df3-4ca6-8c5d-2bb4641c68cd"
+          ],
+          "conceptOriginal": [
+            "Leanで点検できるのは、四つ目の問いだけである。",
+            "五つの問いは互いに独立している。"
+          ],
+          "conceptShort": [
+            "Lean can check only the fourth of the five questions.",
+            "The five questions are independent of one another."
+          ],
+          "children": [
+            {
+              "id": "067bb19a-0088-48be-b785-62316c7d32d8",
+              "name": "Statutory Text and Continuing Legal Validity",
+              "description": "The presence of a provision in statutory text does not establish that it remains legally valid. Including relevant precedent in data can help test whether an implementation continues to apply a provision that has been held invalid.",
+              "segmentIds": [
+                "3"
+              ],
+              "conceptIds": [
+                "9fc701e5-0dca-42a0-ae4a-7123289714f4"
+              ],
+              "conceptOriginal": [
+                "条文が存在していても、有効な要件であるとは限らない。"
+              ],
+              "conceptShort": [
+                "The existence of a statutory provision does not guarantee that it is a valid requirement."
+              ],
+              "children": []
+            },
+            {
+              "id": "6f20840f-9ec2-4c17-b322-e60e673d0a09",
+              "name": "Institutional Authority and Legal Force",
+              "description": "On Kelsen’s account, a judgment does not follow logically merely from a valid general norm and true facts; its legal force depends on an authorized institution establishing it through an act of will. A Lean proof alone does not create an authoritative judgment.",
+              "segmentIds": [
+                "3",
+                "6"
+              ],
+              "conceptIds": [
+                "9e31aa58-9cb5-4d4e-92bd-7c411cbc352e",
+                "6005151a-f128-4938-b4e3-27dfcb2e9a94"
+              ],
+              "conceptOriginal": [
+                "規範が効力を備えるのは、権限のある機関が意思の行為として定めた場合だけだという[75]。",
+                "事例は技術の共同体による台帳の書き換えであり、国家の判決や立法と同じではない。"
+              ],
+              "conceptShort": [
+                "A norm is valid only when an authorized institution establishes it through an act of will.",
+                "The example involves a technical community rewriting a ledger, unlike state judgments or legislation."
+              ],
+              "children": []
+            },
+            {
+              "id": "04f54030-1842-4a0d-a1a9-eb13ee950094",
+              "name": "Correction Through Changed Interpretation",
+              "description": "A legal authority can change its interpretation of a rule and thereby alter its application without a software malfunction. The cited Dutch childcare-benefit example recognizes discretion to weigh interests and reduce or waive recovery in special circumstances.",
+              "segmentIds": [
+                "6"
+              ],
+              "conceptIds": [
+                "2ee7f9d2-48a8-477c-bfac-4c00be05beb6"
+              ],
+              "conceptOriginal": [
+                "判決が対象にしたのは解釈であり、ソフトウェアの誤作動ではない[130]。"
+              ],
+              "conceptShort": [
+                "The judgment concerned interpretation, not a software malfunction [130]."
+              ],
+              "children": []
+            },
+            {
+              "id": "5496bb75-bbf3-423c-bad1-0b05f35afcf4",
+              "name": "Risks of a Verified Label",
+              "description": "Calling an output verified may encourage excessive trust in machine results, while also potentially undermining trust in law. These are possible directions of effect, not a single predictable outcome.",
+              "segmentIds": [
+                "6",
+                "7"
+              ],
+              "conceptIds": [
+                "dbc5c295-6074-4300-b936-d31c43617442",
+                "b17a2131-485e-4d22-9226-f0b2ea08fa2d"
+              ],
+              "conceptOriginal": [
+                "「検証済み」という表示は、機械の出力への過信と、法律への不信の、両方につながる可能性がある。",
+                "検査で見逃された誤りの割合と、公表が法律への信頼に及ぼす影響も、確認できた資料からは判断できない。"
+              ],
+              "conceptShort": [
+                "A “verified” label could encourage both overreliance on machine outputs and distrust of the law.",
+                "Available materials cannot establish the rate of errors missed by inspections or the effect of publication on trust in the law."
+              ],
+              "children": []
+            },
+            {
+              "id": "3a13d031-4743-4334-af05-b7ee8dd27ebb",
+              "name": "Access to Evidence for Challenging Machine Outputs",
+              "description": "People affected by machine-generated decisions may need access to the underlying materials to challenge an output. The Horizon case illustrates this concern: necessary materials were reportedly not disclosed to defendants.",
+              "segmentIds": [
+                "6"
+              ],
+              "conceptIds": [
+                "1889ffa1-21a0-46bc-aedf-850afe0ea286"
+              ],
+              "conceptOriginal": [
+                "被告人には、反論に必要な資料が開示されなかった[135]。"
+              ],
+              "conceptShort": [
+                "The defendant was not given materials needed to contest the case [135]."
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0f4ceb48-ab8a-4b06-8a8c-3279de37fbf7",
+          "name": "Ambiguity, Drafting, and Judicial Supplementation",
+          "description": "Legal language can leave multiple logical readings, and drafting choices affect how much interpretation is required. Some judicial supplementation is unavoidable because legal rules must be general, while supplementation caused by poor drafting can be reduced.",
+          "segmentIds": [
+            "4",
+            "6"
+          ],
+          "conceptIds": [
+            "677089c6-733c-4dcb-abf3-abd18f8ebb66",
+            "4f06f53a-3f6b-448b-967f-ff7614bc8843",
+            "437f7fee-64ee-4427-84a0-c537716320a1",
+            "3f1cae96-ccae-41af-84ab-9b71d7e2be17",
+            "46fd4fd9-8df6-42ef-963d-cc7048423839"
+          ],
+          "conceptOriginal": [
+            "アレン（Layman E. Allen）は1957年の論文で、起草者が意図して残した曖昧さと、意図せずに発生した曖昧さを区別した[86]。記号論理で減少させようとしたのは、後者の曖昧さである[86]。",
+            "アレンによれば、統一売買法65条の文面には、「ならば」と「場合に限り」の読み方の組み合わせが8通りある[87]。",
+            "論文の結論では、裁判官による法の補充の原因が二つに区分されている[88]。条文に必要な一般性による補充は除去できないが、起草の拙さによる補充は減少させるべきだという[88]。",
+            "法的推論の実験システムHELIC-IIは、条文を規則として演繹する推論と、過去の判例から類似の事例を検索する推論を組み合わせた[84]。システムの説明によれば、法律の規則には定義の曖昧な用語が含まれるので、判例の検索が必要になる[84]。",
+            "法が文章で記述されていることと、異議を申し立てられることの関係は、法理論で論じられている。ヒルデブラント（Mireille Hildebrandt）は2023年の論文で、法的な効果と異議申立ての可能性は、どちらも法が文章を基礎にしていることに依存すると論じた[126]。同じ論文によれば、異議申立ての可能性は、文章と人の行為が複数の仕方で解釈できることに基づく[126]。2020年の論文では、法的安定性は、決着の前に議論と異議申立ての余地を提供するものとして理解されるべきだと述べられている[127]。ロヴァツォス（Michael Rovatsos）は同じ号の応答で、計算機の道具は、慎重に利用すれば、透明性と説明責任の面で関係者の力になりうると述べた[128]。ヒルデブラントは再応答で、計算機による法の対象になる人は、開発者の選択をどうすれば争えるのかと問い返している[129]。三つの文章は理論的な議論であり、信頼の変化を測定した研究ではない。"
+          ],
+          "conceptShort": [
+            "Layman E. Allen distinguished intentional ambiguity from unintended ambiguity, with symbolic logic aimed at reducing the latter.",
+            "Allen identified eight possible readings of the conjunctions “if” and “only if” in section 65 of the Uniform Sales Act.",
+            "Allen concluded that statutory generality makes some judicial gap-filling unavoidable, while better drafting can reduce gap-filling caused by poor wording.",
+            "HELIC-II combines deduction from statutory rules with case retrieval because legal rules contain ambiguous terms.",
+            "Hildebrandt’s legal-theory debate links law’s textual basis to contestability, while Rovatsos highlights potential benefits of computational tools and Hildebrandt questions how people can challenge developers’ choices; these are theoretical arguments, not empirical trust studies [126–129]."
+          ],
+          "children": []
+        },
+        {
+          "id": "a0be46c3-39e4-4b85-884a-d709abb224e3",
+          "name": "Choosing Tools for Different Legal Checks",
+          "description": "Tools suit different tasks: data matching may not require Lean, SMT solvers can automatically handle supported constraints, and proof-producing integrations can combine automated solving with kernel-checked proofs. Other proof assistants can also formalize legal reasoning.",
+          "segmentIds": [
+            "4",
+            "5",
+            "7"
+          ],
+          "conceptIds": [
+            "370f8ca6-13ae-4045-bb29-d5311eefbc26",
+            "2aa39189-9f5e-4c53-b12a-04a5fa8bb98f",
+            "1e16b1f4-278a-4463-907c-c8ba0a9bd7e7",
+            "aea0ba27-17c8-4750-b37b-9f96531e95e4",
+            "98f297fd-afb5-4eca-b0d0-514e5e846f7f"
+          ],
+          "conceptOriginal": [
+            "検査の種類ごとに、適した道具は異なる。表10は、確認できた資料の範囲で、検査と道具の対応を整理したものである。\n\n画像\nZ3は、SMTソルバーと呼ばれる種類のソフトウェアである[92]。SMTソルバーは、数式で記述した条件を満たす値が存在するかどうかを自動で判定する。ビョルナー（Nikolaj Bjørner）らの解説によれば、Z3は整数の一次式の条件に対応しており、条件を満たす値がある場合にはその値を返す[93]。Catalaは、メリグー（Denis Merigoux）らが2021年に発表した、法律を記述するためのプログラミング言語である[94]。表は道具の性質の整理であり、同じ課題で処理の時間や費用を測定した順位ではない。",
+            "自動判定と証明の点検は、組み合わせて利用できる。Dafnyは、プログラムに付記された条件が成立するかどうかを、Z3に判定させる言語である[95]。モハメド（Abdalrhman Mohamed）らは2025年に、Lean-SMTという仕組みを発表した[96]。Lean-SMTでは、cvc5というSMTソルバーが出力した証明が、Leanの証明に一段階ずつ組み直され、カーネルに提出される[96]。モハメドらによれば、対応済みの推論規則は約200個であり、未対応の段階は利用者が手作業で証明する[96]。",
+            "証明支援系を利用する理由が示されても、Leanを選ぶ理由は別に必要になる。リム（Lim How Khang）らの論文によれば、LogiKEyという研究用の仕組みは、Isabelleという別の証明支援系で法的な推論を記述している[100]。ラヴニチャク（Lara Lawniczak）らは、知る権利を記述する論理をIsabelleに埋め込み、EUの一般データ保護規則の仮想の事例を記述した[101]。メリグーらは、Catalaのコンパイラの中核部分の正しさを、F*という別の証明支援系で証明した[94]。",
+            "not found",
+            "Leanで追加されるのは、検査プログラムや制度の改正案についての一般的な定理を、第三者が再び点検できる形で提供することである。"
+          ],
+          "conceptShort": [
+            "Different checks call for different tools: Z3 solves satisfiability problems, while Catala is a programming language for expressing law, and their comparison was not a performance ranking.",
+            "Automated solvers can be paired with proof checking: Dafny uses Z3, while Lean-SMT reconstructs cvc5 proofs for Lean’s kernel, with unsupported steps left to users.",
+            "Legal reasoning can be formalized with tools other than Lean, including Isabelle-based LogiKEy and GDPR models, or Catala’s F*-verified compiler core.",
+            "not found",
+            "Lean adds generally applicable theorems about inspection programs or proposed institutional changes in a form that others can recheck."
+          ],
+          "children": []
+        },
+        {
+          "id": "00f6411a-a122-409f-9324-c5a9fe503d42",
+          "name": "Empirical Evidence and Comparative Scope of Verification",
+          "description": "Studies and reported costs illustrate that verified components provide bounded assurance: errors may remain in specifications, tools, or connections to unverified components. Evidence from other systems and finite tests does not by itself establish Lean’s comparative cost-effectiveness or universal correctness.",
+          "segmentIds": [
+            "4",
+            "6"
+          ],
+          "conceptIds": [
+            "351e09a6-55f7-484b-b719-41b880fddbd5",
+            "1e16b1f4-278a-4463-907c-c8ba0a9bd7e7",
+            "fb590358-f1d0-41ab-adfa-3674fcc33b8f",
+            "abd820fc-965d-4111-b1ec-3858daf81150"
+          ],
+          "conceptOriginal": [
+            "検証済みのソフトウェアの研究でも、誤りは証明の外側で発見されている。ヤン（Xuejun Yang）らは2011年に、Cコンパイラ（プログラムを機械が実行できる形に変換するソフトウェア）の誤りを自動で探す試験の結果を報告した[98]。試験の対象には、正しさの証明つきで開発されたコンパイラCompCertが含まれる[98]。ヤンらは、CompCertの未検証の部分で誤った変換を発見した[98]。検証の対象である中間の部分では、約6年分の計算時間の試験でも、誤った変換は発見されなかった[98]。\n\n形式検証された分散システムの調査でも、不具合の大半は検証済みの部分の外側にあった。フォンセカ（Pedro Fonseca）らは2017年に、形式検証された三つの分散システム（複数の計算機が通信して動作するシステム）から16件の不具合を報告した[99]。不具合の大半は、仕様（ソフトウェアが満たすべき性質の記述）、検証の道具、検証済みの部分と未検証の部分の接続にあった[99]。フォンセカらによれば、検証された通信の手順の実装に由来する不具合はなかった[99]。\n\n二つの研究の対象は法令ではないので、法令の検査の誤判定の割合は推定できない。二つの研究から判断できるのは、証明された部分の誤りが少ないことと、証明の外側に誤りが集中することの両方である。",
+            "証明支援系を利用する理由が示されても、Leanを選ぶ理由は別に必要になる。リム（Lim How Khang）らの論文によれば、LogiKEyという研究用の仕組みは、Isabelleという別の証明支援系で法的な推論を記述している[100]。ラヴニチャク（Lara Lawniczak）らは、知る権利を記述する論理をIsabelleに埋め込み、EUの一般データ保護規則の仮想の事例を記述した[101]。メリグーらは、Catalaのコンパイラの中核部分の正しさを、F*という別の証明支援系で証明した[94]。",
+            "追加される保証が費用に見合うかどうかは、公開資料からは判断できない。結果文書によれば、LLMによる判定の費用は、三つの作業でそれぞれ110ドル、123ドル、762ドルだった[24]。技術文書によれば、参照先の存在を証明する定理の点検は約3分で完了する[12]。開発者は、Leanに点検させる方式を、カーネルだけに依拠する方式へ切り替えている[12]。切り替えの対象は導出の段階であり、判定を変動させた抽出とLLMの読解は対象外である。Leanを利用しない検査と検出数や作業時間を比較した記述は、通読した範囲の開発者の文書にはなかった。",
+            "法令の誤りの公表が法律への信頼に及ぼす影響を測定した研究は、今回の調査では見つからなかった。"
+          ],
+          "conceptShort": [
+            "Studies of CompCert and verified distributed systems found few errors in verified components but uncovered defects mainly in unverified code, specifications, tools, and interfaces.",
+            "Legal reasoning can be formalized with tools other than Lean, including Isabelle-based LogiKEy and GDPR models, or Catala’s F*-verified compiler core.",
+            "Available sources do not establish whether Lean’s added assurance justifies its cost, and they provide no comparison of its detection rates or labor against non-Lean checks.",
+            "This review found no studies measuring how publishing legal errors affects trust in law."
+          ],
+          "children": [
+            {
+              "id": "d8d6243b-1600-42f5-a22b-5f8bf232b6b6",
+              "name": "Empirical Studies of Legal Software and Tax Calculations",
+              "description": "Reported case studies use code inspection, comparisons, and equivalence checks to identify discrepancies in legal and tax software. Agreement on tested cases is limited evidence and does not establish correctness across all inputs.",
+              "segmentIds": [
+                "4",
+                "7"
+              ],
+              "conceptIds": [
+                "cf8e1913-36a5-4ac6-850a-32eb554c204a",
+                "c1aa5261-0566-4df5-bc2e-99cbaa15f5df",
+                "1746924d-a50f-4e3c-afde-e3632f4e4e18",
+                "d4afc959-cf6b-446a-aa7c-52887ec2ed2e",
+                "cd39e5b2-7295-4213-9520-13b8b001409b",
+                "4e5d8165-9a46-4079-92cb-c7e5965cc3a8"
+              ],
+              "conceptOriginal": [
+                "フランスの家族手当の研究で誤りを発見した手段は、証明ではなく、コードの精読だった。メリグーらの論文の6.3節によれば、公的なシミュレーターとの比較では問題は見つからなかった[102]。メリグーらは次に、OpenFiscaという公開されたプログラムのコードを精読し、自分たちの実装との食い違いを発見した[102]。食い違いは、海外の地域に住む子ども一人の世帯に、所得の上限を適用しないという例外の処理にあった[102]。",
+                "修正の記録と機関の協力は、論文とは別の資料でも確認できる。OpenFiscaの変更の記録には、マヨットを除く海外県で子どもが一人の世帯の逓減補足額について、適用の誤りを訂正する変更の提案がある[103]。OpenFiscaの変更の履歴には、提案が版48.16.2として記録されている[104]。提案の説明文と履歴の項目に、Catalaへの言及はない。Catalaの開発を紹介するページには、フランスの全国家族手当金庫が2026年6月に、社会給付の計算にCatalaを選んだと記されている[105]。全国家族手当金庫とInria（フランスの国立の情報学研究機関）は2026年6月8日の共同発表で、Catalaを共同で開発する協定を公表した[106]。発表には、誤った支給が減少した件数は記されていない[106]。",
+                "米国の税務の研究には、別々の問いに答える二つの実験がある。ハン（Sophia Simeng Han）らは、米国の税務書類をLeanのコードに自動で書き換える仕組みを開発した[107]。ハンらが意味の基準に採用したのは、法律や規則の条文ではなく、IRS（米国の国税当局）が納税者向けに作成した記入要領である[108]。生成されたLeanのコードは1万行を超える[109]。第一の実験でハンらは、公認会計士が作成した51件の申告書で計算結果を照合した[110]。最良の構成では、計算欄の単位でも申告書の単位でも全件が一致した[107]。第二の実験でハンらは、生成された計算欄から50個を抽出し、正解の実装と同じ計算かどうかの証明をAIに作成させた[111]。",
+                "第二の実験では、正解とされた実装の誤りが発見された。50個のうち43個では同値が証明され、7個では出力が食い違う入力が発見された[111]。手作業の点検の結果、7個のうち6個は生成されたコードの誤りで、1個は正解とされた実装の誤りだった[111]。正解とされた実装は、配偶者と死別した一定の納税者の金額を40万ドルとしていたが、記入要領では20万ドルである[111]。IRSの2024年分の様式Schedule 8812の9欄は、基準額を、夫婦合算申告で40万ドル、それ以外で20万ドルとしている[112]。誤りが9欄にあったかどうかは、確認できていない。",
+                "ハンらの結果を、Leanを採用した効果と同じに解釈することはできない。論文の表によれば、2024年分では、修復の仕組みを適用しない直接の変換でも、全件が一致した構成がある[110]。ハンらによれば、有限個の申告書での一致は、すべての納税者について計算が同じであることを意味しない[113]。51件の申告書が通過した分岐（条件によって計算の経路が枝分かれする箇所）は、2024年分の様式で全体の73.1%だった[114]。",
+                "事例の数は、同種の問題が発生する頻度を表さない。"
+              ],
+              "conceptShort": [
+                "Merigoux and colleagues found an error in French family-benefit logic by inspecting OpenFisca’s code after comparison with a public simulator revealed none.",
+                "OpenFisca records show a correction to an overseas-family-benefit calculation, while later Catala collaboration announcements report no reduction in erroneous payments.",
+                "Han and colleagues translated U.S. tax forms into Lean using IRS instructions as the semantic standard, matched 51 CPA-prepared returns, and tested 50 calculations with AI-generated equivalence proofs.",
+                "Of 50 tax calculations, 43 were proven equivalent and seven differed; manual review attributed six discrepancies to generated code and one to an incorrect reference implementation.",
+                "Han and colleagues’ results do not isolate Lean’s effect, since direct translation also matched all tested 2024 returns, and the 51 returns covered only 73.1% of form branches.",
+                "The number of cases does not indicate how often similar problems occur."
+              ],
+              "children": []
+            },
+            {
+              "id": "383f6c0f-be91-40a4-87a5-b5b6fc0c4385",
+              "name": "Independent Implementations as References for Checking Formalizations",
+              "description": "An independently created implementation can be compared with a formalization, with disagreements checked against the original source. Where no separate implementation exists, an LLM reading may instead supply the basis for evaluating alleged errors.",
+              "segmentIds": [
+                "5"
+              ],
+              "conceptIds": [
+                "eb30468b-5c00-4678-b6ee-e1abdb79bac7"
+              ],
+              "conceptOriginal": [
+                "異なるのは、形式化とは別に作成された実装が存在し、食い違いを人が原典と照合できたことである。"
+              ],
+              "conceptShort": [
+                "The difference was that an independently developed implementation existed alongside the formalization, so people could check discrepancies against the original source."
+              ],
+              "children": []
+            },
+            {
+              "id": "2ef1aa66-e476-4cb1-84f4-c908dfed2f8a",
+              "name": "CUTECat Mutation Testing and Its Evidential Limits",
+              "description": "In a reported experiment, CUTECat detected a problem in all 20 programs containing intentional mutations. This demonstrates performance on the injected test cases, but does not establish that the tool detects unknown errors in actual legislation.",
+              "segmentIds": [
+                "5"
+              ],
+              "conceptIds": [
+                "fa25b4d0-2e6a-4fdd-8c1d-791840cbb49f",
+                "184eb222-c584-4b87-9e33-90cd5f0c0eb9"
+              ],
+              "conceptOriginal": [
+                "CUTECatは、20個すべてで問題を検出した[115]。",
+                "実験の対象は混入した変異であり、現実の法令の未知の誤りではない。"
+              ],
+              "conceptShort": [
+                "CUTECat detected problems in all 20 cases [115].",
+                "The experiment tested injected mutations, not unknown errors in real legislation."
+              ],
+              "children": []
+            },
+            {
+              "id": "26414740-f9e9-4c1a-916e-66284f14fe24",
+              "name": "Documentation and Reproducibility of Legal Checks",
+              "description": "Published checks should record the text location and version, relevant date-range endpoints, and rounding stage. Preserving legal data, extraction programs, and proof-assistant versions helps reproduce results and distinguish changes caused by legal amendments from those caused by software updates.",
+              "segmentIds": [
+                "7"
+              ],
+              "conceptIds": [
+                "04e27990-a7ef-48b2-95bb-19976303c556",
+                "b5d056fd-0248-4335-a13e-3f0e2a769464"
+              ],
+              "conceptOriginal": [
+                "境界。原文の位置、版、日付の両端、端数を処理する段階を記録する。",
+                "再点検。法令のデータ、抽出のプログラム、証明支援系の版を保存し、結果の変化が法改正によるのか、ソフトウェアの更新によるのかを記録する。"
+              ],
+              "conceptShort": [
+                "For boundary cases, record the source location and version, date endpoints, and rounding stage.",
+                "For rechecks, preserve the legal data, extraction program, and proof assistant version, and document whether changes stem from legal amendments or software updates."
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "d57f5ec8-3605-4358-878f-687399fa314a",
+          "name": "Non-Vacuity of Theorem Conditions",
+          "description": "A theorem may hold without covering any cases if no person in the model satisfies its stated conditions. Establishing that the conditions are met by at least one case is separate from proving the theorem.",
+          "segmentIds": [
+            "7"
+          ],
+          "conceptIds": [
+            "76ad01bc-ef56-45b0-a7ee-975d371f2df5"
+          ],
+          "conceptOriginal": [
+            "該当する人が一人もいなければ、定理は内容のないまま成立する。"
+          ],
+          "conceptShort": [
+            "A theorem holds vacuously when no relevant individuals exist."
+          ],
+          "children": []
+        },
+        {
+          "id": "0782f671-f1d7-420a-9223-2853fe77a647",
+          "name": "Independence of Inputs and Property Specifications",
+          "description": "Reviewers should consider whether the people creating inputs and those specifying the property to be proved could share a misunderstanding. A proof may validate assumptions that are mistaken in mutually reinforcing ways.",
+          "segmentIds": [
+            "7"
+          ],
+          "conceptIds": [
+            "010eff97-23a4-4bc4-9178-84d1a6e61641"
+          ],
+          "conceptOriginal": [
+            "入力を作成する人と、証明する性質を記述する人が、同じ誤解を共有していないかを点検する。"
+          ],
+          "conceptShort": [
+            "Check whether the input creator and the person specifying the property to prove share the same misunderstanding."
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "4ed98aa7-d97a-496b-ba29-27f78072515b",
+      "name": "Evaluating Alleged Legal Errors",
+      "description": "The distinction between detecting a discrepancy and deciding whether it constitutes a legal error or requires amendment.",
+      "segmentIds": [
+        "0",
+        "2"
+      ],
+      "conceptIds": [
+        "6c59f661-fdf8-4989-8c9b-4f02cb39b918",
+        "ec2a9200-4df3-4ca6-8c5d-2bb4641c68cd",
+        "8d24336f-7bab-4c37-abc7-7a349ab1b82f",
+        "74fc8466-ca04-4b72-8c2b-63cc6361cfce"
+      ],
+      "conceptOriginal": [
+        "Leanで点検できるのは、四つ目の問いだけである。",
+        "五つの問いは互いに独立している。",
+        "一回目の修正の記録によれば、別の読み方で到達していた83件のうち24件は誤りだった[20]。",
+        "開発者は、5つの循環は書き方の循環であり、直ちに誤りではないと記している[45]。"
+      ],
+      "conceptShort": [
+        "Lean can check only the fourth of the five questions.",
+        "The five questions are independent of one another.",
+        "The first revision record found that 24 of 83 cases reached through an alternative interpretation were incorrect.",
+        "The developer says the five cycles are circularities in phrasing and are not necessarily errors."
+      ],
+      "children": [
+        {
+          "id": "a49faf57-615e-4220-a94c-153998dc14df",
+          "name": "Reference Existence and Need to Amend the Law",
+          "description": "Checking whether a cited provision exists does not establish whether an amendment is needed. A reference may be absent without being erroneous, while an existing provision may still be the wrong target; reference absence is therefore neither necessary nor sufficient for legal error.",
+          "segmentIds": [
+            "0",
+            "1"
+          ],
+          "conceptIds": [
+            "d9ffdf72-2d22-4962-9182-4d6ced22d955",
+            "30434d25-5770-4f8c-b0bc-de15a9afc124",
+            "7af19a64-cd14-44ff-80fe-4815003787e6"
+          ],
+          "conceptOriginal": [
+            "参照された条文があるかどうかを正確に照合する機械は、改正が必要かどうかという問いには、二つの例の両方で反対の答えを返す。",
+            "not found",
+            "参照先が存在していても、参照が誤っている場合がある。"
+          ],
+          "conceptShort": [
+            "A machine that accurately checks cited provisions would give opposite answers in the two examples about whether amendments are needed.",
+            "not found",
+            "A reference can exist yet still be incorrect."
+          ],
+          "children": []
+        },
+        {
+          "id": "943eae14-593d-4fd6-a2e7-26015f090ed9",
+          "name": "Reported 97.9% Precision",
+          "description": "The published README reports 97.9% precision from a sampling inspection. A separate segment reports a 97.9% support rate from another LLM for items classified as confirmed, excluding undecided items; counting five undecided cases as errors gives a separately reported 95.83%. These figures are not rates measured against legal-expert judgments and do not establish that every identified item is a legal error.",
+          "segmentIds": [
+            "0",
+            "1"
+          ],
+          "conceptIds": [
+            "2fa52345-62ad-4dd9-92e4-826212625d67",
+            "50d9b578-8c8c-40db-a52c-f4952d2f7390"
+          ],
+          "conceptOriginal": [
+            "抜き取り検査での精度は97.9%と記されている[5]",
+            "97.9%は、確定とされた指摘を、別のLLMがどの程度支持したかを表す数である。法律の専門家の判断と照合して算出された値ではない。"
+          ],
+          "conceptShort": [
+            "The reported accuracy for the spot checks is 97.9%.",
+            "The 97.9% figure measures another LLM's support for confirmed findings, not agreement with legal experts."
+          ],
+          "children": []
+        },
+        {
+          "id": "564a5ec5-3815-475f-91fb-b80b16823269",
+          "name": "Human or AI Evaluation of a Discrepancy",
+          "description": "Deciding whether a derived discrepancy should be called a legal error is a separate evaluative judgment made by people or AI. The segment reports LLM-based initial reading, secondary reading, and rebuttal, with only upheld rebuttals confirmed. This validation was not fully independent: the checking and secondary-reading LLMs came from the same family, models could share errors from common text extraction or data, the missed-error rate was not measured, and legislative-drafting experts had not confirmed the judgments.",
+          "segmentIds": [
+            "0",
+            "1",
+            "7"
+          ],
+          "conceptIds": [
+            "9fbfc666-6848-4ac2-89aa-5a87e6f38cb9",
+            "d3499938-7623-44d2-a1b6-5ca395dbe39b",
+            "a1923a9c-3c24-499e-83fe-de4080174a77"
+          ],
+          "conceptOriginal": [
+            "第三の段階では、人やAIが、不一致を誤りと呼ぶかどうかを判断する。",
+            "not found",
+            "「法律をLean 4で検証した」という報告で確認できるのは、形式化されたデータと定義から結論が導かれることである。条文がデータに正しく書き換えられたかどうかと、導かれた不一致が法令の誤りかどうかは、人やLLMが判断している。"
+          ],
+          "conceptShort": [
+            "People or AI must decide whether a detected discrepancy should be considered an error.",
+            "not found",
+            "A report that a law was verified in Lean 4 establishes conclusions from formalized data and definitions, but people or LLMs must judge whether the text was encoded correctly and whether any mismatch indicates a legal error."
+          ],
+          "children": []
+        },
+        {
+          "id": "b638c7ef-8b7c-4f97-a120-9b30cc02af6d",
+          "name": "The 70-Item Filtered Set",
+          "description": "The 70 records were selected from the confirmed list by combining conditions that a provision was current, rated serious, and had a proved discovery route. This intersection is not a count of proven legal errors because current status, severity, and discovery route are distinct attributes.",
+          "segmentIds": [
+            "1"
+          ],
+          "conceptIds": [
+            "d0cfa7b7-4bd7-4c80-888f-33cb68e76940"
+          ],
+          "conceptOriginal": [
+            "確定とされた項目に条件を一つずつ追加して数えると、現行の規定にあり、重大とされ、発見経路がprovedである記録は70件になる。"
+          ],
+          "conceptShort": [
+            "Applying each condition to the confirmed findings yields 70 records that are current, serious, and classified as proved."
+          ],
+          "children": []
+        },
+        {
+          "id": "48aa0639-c806-43e8-851b-87e6933344eb",
+          "name": "Recorded Attributes of Confirmed Items",
+          "description": "Confirmed-item records separately describe whether a provision has served its purpose, whether delayed e-Gov reflection is suspected, severity, and discovery route. These fields characterize or filter records and are not interchangeable measures of correctness.",
+          "segmentIds": [
+            "1"
+          ],
+          "conceptIds": [
+            "60f980b9-375a-4094-998c-f976f4cfba45"
+          ],
+          "conceptOriginal": [
+            "開発者は各項目に、役目を終えた規定かどうか、e-Govへの反映遅れが疑われるかどうか、深刻度、発見経路を記録している[18]。"
+          ],
+          "conceptShort": [
+            "Developers record whether each provision is obsolete, may be missing from e-Gov, its severity, and how it was found [18]."
+          ],
+          "children": []
+        },
+        {
+          "id": "9ede85b6-e418-45c9-9b42-cc00d6c535df",
+          "name": "Meaning of Strong Severity",
+          "description": "For the initial 119 confirmed items, strong severity describes cases where requirements or effects change, or a provision does not function. This seriousness criterion does not by itself show that a mechanically checked property establishes legal error.",
+          "segmentIds": [
+            "1"
+          ],
+          "conceptIds": [
+            "d321b34b-996d-486c-94b1-b3f630f127a9"
+          ],
+          "conceptOriginal": [
+            "開発者は初期の確定119件について、深刻度のstrongを、要件や効果が変化するか、規定が機能しない場合と説明している[20]。"
+          ],
+          "conceptShort": [
+            "For the initial 119 confirmed findings, developers defined strong severity as a change to requirements or effects, or a provision that fails to function [20]."
+          ],
+          "children": []
+        },
+        {
+          "id": "7e80e743-8084-4b42-ba1f-2875028a251d",
+          "name": "Promulgated Amendments, Updated Text, and Applicable Rules",
+          "description": "Promulgated amendment instructions, text after those instructions are incorporated, and the rule applicable on a particular date can differ. Incorporating amendments into the text is described as melting them in; transitional substitutions and staged commencement can leave references to provisions that are not yet in force.",
+          "segmentIds": [
+            "1"
+          ],
+          "conceptIds": [
+            "bef799e6-e895-4062-b28b-e0ed00744ac1"
+          ],
+          "conceptOriginal": [
+            "下水道法の例では、三つの対象を区分する必要がある。三つとは、公布された改正の指示、指示を反映した本文、読替えを経て特定の日に適用される規範である。e-Govの解説によれば、改正の規定を適用して法令の文章を更新する操作は「溶け込ませる」と呼ばれる[31]。表5の一行目は指示を反映した本文であり、二行目は適用される規範である。一行目の文字列から二つの番号を検索して参照先が見つからなくても、二行目には二つの番号がない。チームみらいの開発者も、不存在の証明には、段階的な施行で未施行の条への参照が含まれると記している[32]。"
+          ],
+          "conceptShort": [
+            "The Sewerage Act example distinguishes amendment instructions, the text updated by them, and the rule applicable after incorporation, so missing references in the updated text do not prove they are absent from the applicable rule."
+          ],
+          "children": []
+        },
+        {
+          "id": "aaf26f15-c0b4-4445-907f-73634e573d06",
+          "name": "Supplementary Provisions in Rebuttal",
+          "description": "Supplementary provisions of an amending law can suspend the application of references in other provisions. Although they may be excluded from the set used to extract candidates, they can be necessary to rebut a candidate finding, so candidate-extraction scope and rebuttal-review scope must be distinguished.",
+          "segmentIds": [
+            "1"
+          ],
+          "conceptIds": [
+            "c50d8048-2640-4580-bdec-22d43c1a48c1"
+          ],
+          "conceptOriginal": [
+            "改正法の附則は、ほかの条文についての判定を覆す根拠になる。下水道法の例で二つの参照の適用を停止していたのは、改正法の附則2条だった。チームみらいの開発者は、改正法の附則を全法令の読解の対象から除外している[24]。結果文書によれば、改正法の附則は字数の22%を占めるが、標本では確定項目の密度が本則の10分の1だった[24]。附則に誤りが少ないことと、附則がほかの条文の判定に必要であることは、別の事柄である。候補を抽出する範囲と、候補を反証するために参照する範囲は、別々に設計する必要がある。"
+          ],
+          "conceptShort": [
+            "Because supplementary provisions can suspend references in other clauses, they must be considered when disproving findings even if excluded from candidate extraction; they make up 22% of text but had one-tenth the confirmed-finding density of main provisions [24]."
+          ],
+          "children": []
+        },
+        {
+          "id": "d44da19c-bf80-46be-b3b5-0485b68d72af",
+          "name": "Effective Dates and Covered Applications",
+          "description": "Different effective dates and application dates do not by themselves establish a contradiction: the date a rule takes effect and the set of applications it covers are separate matters. In the cited U.S. bill example, the finding was classified as reading rather than Lean proof, and alternative amendments were presented for legislative choice.",
+          "segmentIds": [
+            "1"
+          ],
+          "conceptIds": [
+            "9a968acc-f7ab-4c6c-be13-f0fa08a726d7"
+          ],
+          "conceptOriginal": [
+            "第119議会の法案H.R.930は、障害保険給付の待機期間を段階的に短縮し、最後に廃止する内容である[34]。法案の2条(b)によれば、2029年に提出された申請の待機期間は1か月になる[34]。2条(c)によれば、廃止の規定は2030年1月1日に発効し、2029年1月1日以降に提出された申請に適用される[34]。Lexifinaは、2029年の申請に「1か月の待機」と「待機なし」の両方が適用されると指摘した[35]。Lexifinaは指摘の根拠を、Leanによる証明ではなく、二回の読解に分類している[35]。Lexifinaは、二つの修正案のどちらを採用するかは議会の選択だと記している[35]。二つの案とは、廃止の開始を2030年1月1日にする案と、段階的な短縮を一年早く終える案である[35]。発効日と適用の対象は別の事柄なので、二つの日付の違いだけから矛盾は導けない。"
+          ],
+          "conceptShort": [
+            "Lexifina flagged conflicting waiting periods under H.R.930 for 2029 applications, but based its finding on two readings rather than Lean proof and noted that Congress must choose between amendments; different effective and applicability dates alone do not establish a contradiction [34–35]."
+          ],
+          "children": []
+        },
+        {
+          "id": "54f658c8-4a60-4d96-a7c4-4d0788a55225",
+          "name": "Definition Cycles Are Not Necessarily Legal Errors",
+          "description": "A cycle in definitions can be a cycle of wording without constituting a legal error. The reported cycles were accepted by Lean’s kernel, and the developers discontinued this detector because the identified cases were not errors and contributed little to the detected inconsistencies.",
+          "segmentIds": [
+            "2"
+          ],
+          "conceptIds": [
+            "74fc8466-ca04-4b72-8c2b-63cc6361cfce"
+          ],
+          "conceptOriginal": [
+            "開発者は、5つの循環は書き方の循環であり、直ちに誤りではないと記している[45]。"
+          ],
+          "conceptShort": [
+            "The developer says the five cycles are circularities in phrasing and are not necessarily errors."
+          ],
+          "children": []
+        },
+        {
+          "id": "31c995d7-5387-4666-8eb0-9a08ed37af5e",
+          "name": "Tracking Judgment Changes During Development",
+          "description": "A changed judgment alone does not show whether a system improved. Evaluation requires fixing the input version, recording changes to extraction, interpretation, and criteria, and tracking results on cases not used in development.",
+          "segmentIds": [
+            "2"
+          ],
+          "conceptIds": [
+            "c6e9c756-ca7c-4fde-b2d5-e841a8dc7152"
+          ],
+          "conceptOriginal": [
+            "not found"
+          ],
+          "conceptShort": [
+            "not found"
+          ],
+          "children": []
+        },
+        {
+          "id": "210f7fb0-1f16-43ba-a9c7-8ad5c64e3daa",
+          "name": "Cross-LLM Disagreement Analysis",
+          "description": "Multiple LLMs can formalize the same provision, after which Z3 can identify inputs where the formalizations yield different judgments. The resulting cases can be presented to legal experts for review; disagreement analysis does not itself establish which interpretation is correct.",
+          "segmentIds": [
+            "5"
+          ],
+          "conceptIds": [
+            "6aff0165-74f8-4c42-b1f9-73946eb1c79f"
+          ],
+          "conceptOriginal": [
+            "二人によれば、分析で判明するのは形式化が食い違う箇所であり、どちらの形式化が正しいかではない[117]。"
+          ],
+          "conceptShort": [
+            "The two researchers say analysis reveals where formalizations differ, but not which one is correct [117]."
+          ],
+          "children": [
+            {
+              "id": "0634288a-8cf5-462d-864f-53df5217d3f2",
+              "name": "Strength Levels of Claims Across Interpretations",
+              "description": "Claims about adverse effects can range from saying that some interpretation harms someone, to saying that every supplied interpretation harms someone, to saying that every supplied interpretation harms the same person. Each stronger formulation adds a distinct condition, and universal claims apply only to the interpretations considered.",
+              "segmentIds": [
+                "5"
+              ],
+              "conceptIds": [
+                "70614af8-18b8-4819-8ebb-0c098d7668b1"
+              ],
+              "conceptOriginal": [
+                "not found"
+              ],
+              "conceptShort": [
+                "not found"
+              ],
+              "children": [
+                {
+                  "id": "6d20639f-8c60-40bb-88f5-8e2920800b7b",
+                  "name": "Universal Harm Does Not Imply Harm to the Same Person",
+                  "description": "Showing that every interpretation harms at least one person does not show that the same person is harmed under every interpretation. The first claim may motivate reviewing a system, while the second can identify a support recipient without waiting for interpretive resolution.",
+                  "segmentIds": [
+                    "5"
+                  ],
+                  "conceptIds": [
+                    "f7600e01-4dea-46bb-bf4a-d9553dfeb7cf"
+                  ],
+                  "conceptOriginal": [
+                    "第二の主張から第三の主張は導けない。"
+                  ],
+                  "conceptShort": [
+                    "The third claim does not follow from the second."
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "f2e8c91b-ffcc-484f-ac52-6ad8dcf0c299",
+          "name": "Political Accountability and Evaluation of Verification Work",
+          "description": "Evaluating legal-verification activity requires considering what it detects, whether findings lead to correction, the costs of reviewing outputs, and what existing practices already achieve. These considerations also involve decisions about priorities and resource allocation.",
+          "segmentIds": [
+            "5"
+          ],
+          "conceptIds": [
+            "f8b6800d-6fe2-4bc0-9a0b-c37a59c3382c"
+          ],
+          "conceptOriginal": [
+            "政党の活動を評価するには、検査の精度とは別に、同じ資源でほかに何ができたかを比較する必要がある。"
+          ],
+          "conceptShort": [
+            "Assessing a party’s work requires comparing what else the same resources could achieve, separately from test accuracy."
+          ],
+          "children": [
+            {
+              "id": "502cb55b-c52a-4425-b1ca-94a3e28538db",
+              "name": "Different Kinds of Legislative Review Tasks",
+              "description": "Legislative review tasks may involve checking whether references remain after provisions are deleted, comparing outcomes at endpoint dates, or investigating people disadvantaged by notice or deadline problems and comparing remedies. The latter task includes value judgments and can generate new test cases.",
+              "segmentIds": [
+                "5"
+              ],
+              "conceptIds": [
+                "b9cdb410-d186-4262-9c06-3f0b595aa9b9"
+              ],
+              "conceptOriginal": [
+                "三つの仕事は、必要な判断の種類が異なる。"
+              ],
+              "conceptShort": [
+                "The three tasks require different kinds of judgment."
+              ],
+              "children": []
+            },
+            {
+              "id": "25d84663-799c-46e8-8e65-1c93f612c6fc",
+              "name": "Detection Does Not Ensure Timely Correction",
+              "description": "An error may be discovered yet fail to reach the correction process for an extended period. Whether another warning would have stalled in the same department, or traceable public reporting would have prevented a delay, remains a hypothesis unless supported by causal evidence.",
+              "segmentIds": [
+                "5",
+                "7"
+              ],
+              "conceptIds": [
+                "3f03ed48-bed3-49bb-8e8f-582d76518743",
+                "f38bc461-f7cd-414c-8c28-f0167b0f5ec9"
+              ],
+              "conceptOriginal": [
+                "答弁の経緯では、誤りは発見されてから2年以上、訂正の手続に到達しなかった。",
+                "発見から訂正までの時間を左右したのは、検出の精度ではなく、報告が組織の中で伝わるかどうかだった。"
+              ],
+              "conceptShort": [
+                "In the history of the response, more than two years passed between discovering the error and reaching the correction process.",
+                "The time from discovery to correction depended on whether reports moved through the organization, not on detection accuracy."
+              ],
+              "children": []
+            },
+            {
+              "id": "169f125b-229f-4e53-a24c-da87c9353a41",
+              "name": "Limits of Existing Legal-Review Systems and Prototype Evidence",
+              "description": "A government summary identifies challenges including undetectable errors and excessive warnings. A report of a prototype and user testing does not establish routine operational use, so a system's effectiveness must be assessed in relation to existing practice.",
+              "segmentIds": [
+                "5"
+              ],
+              "conceptIds": [
+                "e0f5f49e-6929-4e72-ac71-22f578b3c105"
+              ],
+              "conceptOriginal": [
+                "取りまとめは、内閣法制局の法令審査支援システムについて、検知できない誤りがあることと、過度に多くの警告が出力されることを課題に挙げている[123]。"
+              ],
+              "conceptShort": [
+                "The report identifies undetectable errors and excessive warnings as problems in the Cabinet Legislation Bureau’s legislative review support system [123]."
+              ],
+              "children": []
+            },
+            {
+              "id": "04808527-48bf-47b6-8c95-1e6d04ec7fa9",
+              "name": "Review Costs Shift Toward People Checking Outputs",
+              "description": "Inexpensive generation of candidate judgments does not remove the work needed to verify them. When outputs are cheap to produce, the checking burden can fall on reviewers rather than the person who published them. Any stated screening time that is an assumption should not be treated as a measurement.",
+              "segmentIds": [
+                "5"
+              ],
+              "conceptIds": [
+                "eeaab391-05c0-4581-ac3c-7c13e84d527b"
+              ],
+              "conceptOriginal": [
+                "出力の費用が小さいほど、確認の作業は、公開した人ではなく確認する人に集中する。"
+              ],
+              "conceptShort": [
+                "The lower the cost of producing an output, the more verification work falls on reviewers rather than publishers."
+              ],
+              "children": []
+            },
+            {
+              "id": "85a5b868-6583-4434-92e3-7b79e49b86aa",
+              "name": "Confirmed-Item Counts Are Not Counts of Improvements",
+              "description": "The number of confirmed items does not show how many items were improved as a result of publication. Some confirmed items may already have been corrected through promulgated amendments that had not yet taken effect.",
+              "segmentIds": [
+                "5"
+              ],
+              "conceptIds": [
+                "03d3e763-6410-4033-afa8-9f69162a0bf2"
+              ],
+              "conceptOriginal": [
+                "確定項目の件数は、公開によって改善された件数を表さない。"
+              ],
+              "conceptShort": [
+                "The number of confirmed items does not show how many were improved through publication."
+              ],
+              "children": []
+            },
+            {
+              "id": "f51ca5cf-5f65-4b80-bbef-ec1216633de8",
+              "name": "Unavailable Outcome Measures",
+              "description": "Assessing a verification initiative may require measures such as errors recognized by legal experts or public institutions, errors affecting rights or duties, amendments prompted by publication, and errors first found through Lean. If documentation for these measures cannot be found, conclusions about the initiative’s effects remain limited.",
+              "segmentIds": [
+                "6",
+                "7"
+              ],
+              "conceptIds": [
+                "0d51cd97-7e4d-47b6-82e7-cceb4f9acd41",
+                "b17a2131-485e-4d22-9226-f0b2ea08fa2d",
+                "25f2e869-7d21-4524-8f66-1dcfa7a8dc45"
+              ],
+              "conceptOriginal": [
+                "第二から第六の件数を記した資料は、今回の調査では見つからなかった。",
+                "検査で見逃された誤りの割合と、公表が法律への信頼に及ぼす影響も、確認できた資料からは判断できない。",
+                "第四の比較では、法令への信頼と、検査を実施した組織への信頼を、別々の質問で測定する必要がある。"
+              ],
+              "conceptShort": [
+                "This review found no sources documenting the counts for the second through sixth categories.",
+                "Available materials cannot establish the rate of errors missed by inspections or the effect of publication on trust in the law.",
+                "The fourth comparison should measure trust in the law separately from trust in the organization that conducted the inspection."
+              ],
+              "children": []
+            },
+            {
+              "id": "d6d155c0-b466-4dc7-aa39-ae181edfb3b4",
+              "name": "Proposed Comparisons for Measuring Effects",
+              "description": "Proposed evaluations compare detection with legal assessment, database matching with Lean proof checking, verification work with alternative uses of the same time, and different ways of presenting findings. These comparisons aim to measure detection, Lean’s added contribution, relative effectiveness, and readers’ ability to distinguish errors from lawful reinterpretations; they are proposals rather than reported results.",
+              "segmentIds": [
+                "6"
+              ],
+              "conceptIds": [
+                "4d27f91d-ecf8-44db-a949-5a494a423188"
+              ],
+              "conceptOriginal": [
+                "四つの比較は提案であり、チームみらいの取り組みで観測された結果ではない。"
+              ],
+              "conceptShort": [
+                "The four comparisons are proposals, not outcomes observed in Team Mirai’s work."
+              ],
+              "children": []
+            },
+            {
+              "id": "7714e052-bf15-41ee-9743-f9c7e396cfee",
+              "name": "Separately Measuring Trust in Law and Inspection Organizations",
+              "description": "Trust in the law and trust in the organization conducting an inspection are distinct variables and should be measured separately. Evidence about trust in audited institutions does not by itself establish trust in the auditing organization.",
+              "segmentIds": [
+                "7"
+              ],
+              "conceptIds": [
+                "25f2e869-7d21-4524-8f66-1dcfa7a8dc45"
+              ],
+              "conceptOriginal": [
+                "第四の比較では、法令への信頼と、検査を実施した組織への信頼を、別々の質問で測定する必要がある。"
+              ],
+              "conceptShort": [
+                "The fourth comparison should measure trust in the law separately from trust in the organization that conducted the inspection."
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0fcb60d5-1b9e-4067-9c92-b705ecb9e4c4",
+          "name": "Developer-Classified Inconsistencies",
+          "description": "A count of items classified as inconsistencies by developers is not a count of errors confirmed by legal experts or errors affecting rights and obligations.",
+          "segmentIds": [
+            "6"
+          ],
+          "conceptIds": [
+            "ea41426c-6de1-40b1-95f3-728222a858b5"
+          ],
+          "conceptOriginal": [
+            "開発者が不整合と分類した件数。4,239件である[5]。"
+          ],
+          "conceptShort": [
+            "Developers classified 4,239 cases as inconsistent [5]."
+          ],
+          "children": []
+        },
+        {
+          "id": "165d879d-d864-43af-8ebd-7ef350a3b5e1",
+          "name": "Decision-Level Publication and Correction Records",
+          "description": "Publishing a record for each decision makes inspection results more useful than publishing a list of theorems. Records can show when an inspection was corrected without changing the law and provide a traceable route to the correction.",
+          "segmentIds": [
+            "7"
+          ],
+          "conceptIds": [
+            "aab8a642-d882-44d2-bcda-574a1af4e69c"
+          ],
+          "conceptOriginal": [
+            "not found"
+          ],
+          "conceptShort": [
+            "not found"
+          ],
+          "children": [
+            {
+              "id": "d20e82d9-e39d-45af-ab0f-29f6d164454e",
+              "name": "Traceable Correction Records",
+              "description": "When an erroneous finding is discovered, the original record should identify the correction record, for example through a record number. Correcting the inspection itself can be reported even when the law is not amended.",
+              "segmentIds": [
+                "7"
+              ],
+              "conceptIds": [
+                "cd97ee64-c2f5-4fd6-83bd-0c50ef3d4e50"
+              ],
+              "conceptOriginal": [
+                "誤った指摘が判明した場合には、元の記録の番号から訂正の記録に到達できるようにする。"
+              ],
+              "conceptShort": [
+                "When a finding proves incorrect, its original record number should link to the correction record."
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b9942990-e59d-40ab-bb29-c057b979d8de",
+      "name": "Evidence and Scope of Reference Checks",
+      "description": "The kinds of evidence produced by reference checks and the units and scope underlying reported counts.",
+      "segmentIds": [
+        "0"
+      ],
+      "conceptIds": [],
+      "conceptOriginal": [],
+      "conceptShort": [],
+      "children": [
+        {
+          "id": "6aa46d8f-b13f-431d-81fc-f4e56c16f655",
+          "name": "Different Units and Scope in Reference Checking",
+          "description": "Extracted references, references entered into Lean, and references proved to exist are distinct counts. Duplicate targets were consolidated, while certain relative references were processed by Python and excluded from Lean proofs. Changes to the extraction method also changed which targets were classified as absent; Lean's result applies to the extracted target, so a misread reference can yield a proof about the wrong target.",
+          "segmentIds": [
+            "0",
+            "1",
+            "2",
+            "4"
+          ],
+          "conceptIds": [
+            "8c72fffb-d168-459e-8896-5e00bd9ebc4f",
+            "6e42183f-46c3-4d2f-ba19-c1816ce1e4c4",
+            "8d24336f-7bab-4c37-abc7-7a349ab1b82f",
+            "32ffdb57-a920-4bdd-9537-719ba65ada8e",
+            "c4f5b5a9-31c6-45b3-b9bc-3073f8474633"
+          ],
+          "conceptOriginal": [
+            "「前項」「前条」のような相対的な参照227,786件は、Pythonのプログラムで処理され、Leanの証明には含まれていない[14]。",
+            "報告書によれば、開発者が参照の抽出方法を修正すると、不存在とされていた参照のうち898件が不存在ではなくなった[38]。逆に78件が、新しく不存在とされた[38]。",
+            "一回目の修正の記録によれば、別の読み方で到達していた83件のうち24件は誤りだった[20]。",
+            "別の読み方による証明では、同じ情報が二度利用されている。甲法の第8条を参照していると解釈できる参照があり、甲法には第8条がなく、乙法には第8条があるとする（創作例）。乙法を選んで第8条の存在を証明すると、証明は正しい。しかし、乙法を選んだ理由も、第8条が存在することだった。条文が本来指していた先が乙法であるという独立の根拠は、追加されていない。",
+            "抽出済みの参照先が存在するかどうかの検査は、Leanを利用しなくても実行できる。検査の内容は、参照された番号が条文の一覧に含まれるかどうかの照合だからである。開発者自身も、相対的な参照227,786件をPythonのプログラムで処理している[14]。道路に関係する法律の試行では、開発者が、Pythonで記述した写しとLeanのカーネルの結果を比較している[91]。記録によれば、約25,000件と約58,000件の比較で、食い違いは0件だった[91]。"
+          ],
+          "conceptShort": [
+            "A Python program processed 227,786 relative references such as references to a preceding paragraph or article, and these were not included in Lean proofs.",
+            "After developers revised reference extraction, 898 allegedly missing references were no longer classified as missing, while 78 new missing references were identified [38].",
+            "The first revision record found that 24 of 83 cases reached through an alternative interpretation were incorrect.",
+            "An alternative interpretation reuses the existence of Article 8 to select the statute that contains it, so the proof lacks independent support that the reference was intended to point to that statute.",
+            "Python can check extracted statutory references without Lean, and a road-law trial found no discrepancies across roughly 83,000 comparisons with Lean’s kernel."
+          ],
+          "children": []
+        },
+        {
+          "id": "424c3120-0ba7-42b5-9956-92c4d5d17ef7",
+          "name": "Evidence Types for Confirmed Items",
+          "description": "Confirmed items can be supported by mechanical-fact evidence, such as a missing or deleted provision, or citation-match evidence, which checks whether cited wording occurs in the source. Such evidence describes what the check established about the data or reference; it does not by itself establish that the law should be changed or that a legal error exists. Among 70 filtered items, 69 had evidence that Lean checked a referenced provision was absent or deleted, while one had quotation-match evidence.",
+          "segmentIds": [
+            "0",
+            "1",
+            "7"
+          ],
+          "conceptIds": [
+            "939da56d-ffd1-48a4-b9d6-81be6b0eac53",
+            "9e2f9f19-aad7-4e2f-b4cd-e3cfe19d02a2",
+            "8a733189-f88e-45bf-b8dd-4625342a5b3d"
+          ],
+          "conceptOriginal": [
+            "二つ目の「引用の一致の証拠」（3,460件）で点検されるのは、指摘された語句が原文に実在するかどうかだけである。確定とされた各項目には、法令、条・項・号の位置、問題の箇所が記録されている[18]。たとえば、ある項目に「甲法3条2項の『及び』は『又は』の誤りである」と記録されていたとする（創作例）。この場合、Leanが点検するのは、現行の甲法3条2項に「及び」という文字列が本当にあるかどうかである[15]。点検に通れば、指摘した人やLLMが原文にない文言を引用したり、位置を取り違えたりしていないことは確認できる。一方で、「及び」を「又は」に直すべきかはLeanの点検対象外である。",
+            "70件のうち69件には、参照先がないことか、削除されたことをLeanで点検した証拠が付いている[21]。",
+            "開発者の文書は、3,460件の証拠が誤りの証明ではないことや、専門家が判定を確認していないことを明記している[15][27]。"
+          ],
+          "conceptShort": [
+            "The 3,460 citation-match checks verify that flagged wording appears at the recorded location in the law, but do not assess whether the proposed correction is right.",
+            "Lean evidence checking for a missing or deleted reference accompanies 69 of the 70 findings [21].",
+            "Developer documentation states that 3,460 pieces of evidence do not prove errors and that experts have not verified the findings [15][27]."
+          ],
+          "children": []
+        },
+        {
+          "id": "f12969b8-af77-4dc9-a1d7-ec4bb9a30ce4",
+          "name": "Scope Implied by Proved and Reading Labels",
+          "description": "Labels such as proved and reading can suggest how extensively an item was checked, but they do not reliably describe the actual check scope: some proved items had narrower checks than their label suggests, while some reading items had broader checks.",
+          "segmentIds": [
+            "1"
+          ],
+          "conceptIds": [
+            "ea755767-a992-4cee-927c-db3d3872579a"
+          ],
+          "conceptOriginal": [
+            "provedという名前からは、どの項目もLeanで原因まで点検されたという印象を受けやすい。provedの21件では、点検の範囲が名前から予想されるより狭い。readingの20件では、点検の範囲が名前から予想されるより広い。"
+          ],
+          "conceptShort": [
+            "The 21 proved findings were checked less broadly than their label suggests, while the 20 reading findings were checked more broadly than theirs."
+          ],
+          "children": []
+        },
+        {
+          "id": "054860b4-c8e3-4231-a591-cde237b88abc",
+          "name": "Tracking Provisions Across Amendments",
+          "description": "A reference number alone cannot reveal when the content associated with that number changes. Detecting such errors requires tracing which post-amendment provision inherited an earlier rule and then tracing penalties or other provisions that refer to it.",
+          "segmentIds": [
+            "1"
+          ],
+          "conceptIds": [
+            "67ac3976-ac66-4be4-ab92-4d99f1348533"
+          ],
+          "conceptOriginal": [
+            "条項を番号だけで識別すると、番号が同じまま内容が入れ替わる変化を検出できない。改正前の規定が改正後のどの規定に引き継がれたかを追跡し、引き継がれた規定を参照していた罰則も追跡する必要がある。"
+          ],
+          "conceptShort": [
+            "Identifying clauses by number alone misses changes made under an unchanged number, so tracking must follow provisions across amendments and include penalties that refer to them."
+          ],
+          "children": []
+        },
+        {
+          "id": "baa4c644-4c45-409e-9f2f-023dfc43227d",
+          "name": "Data Absence Versus Legal Absence",
+          "description": "A provision missing from e-Gov data is not necessarily missing from the law. The report notes that some laws have only part of their main text posted, and the judgments were based on e-Gov text rather than being checked against the Official Gazette, described as the source of promulgated laws.",
+          "segmentIds": [
+            "1"
+          ],
+          "conceptIds": [
+            "61f81ea8-842f-40d8-83ff-009efc00c7db"
+          ],
+          "conceptOriginal": [
+            "not found"
+          ],
+          "conceptShort": [
+            "not found"
+          ],
+          "children": []
+        },
+        {
+          "id": "d3f6fc6c-0dde-4d81-b3c8-f1c8dea1666d",
+          "name": "Formal Guarantees for Reference Checks",
+          "description": "A soundness theorem can establish generally that any reference passing a defined check corresponds to an item in the statutory data. This one-way guarantee does not establish completeness of extraction or that the formal definition captures the intended notion of existence.",
+          "segmentIds": [
+            "4"
+          ],
+          "conceptIds": [
+            "8af04460-7eb8-41d6-977e-341d1a57abec",
+            "d72aa831-3d6c-4bba-9813-eda04c8d229d",
+            "f3e5f9bd-4e0c-4d00-86a2-94a7f34ac0fc"
+          ],
+          "conceptOriginal": [
+            "技術文書によれば、開発者はrefs_soundという定理を証明している[12]。定理の内容は、照合に通った参照では、番号どおりの条・項・号が削除されずに条文のデータの中にある、というものである[12]。",
+            "検査の結果についての主張は、次の三つに区分できる。\n\n今日のデータについて、プログラムが合格と表示した。\n\n今日のデータについて、定義した検査が合格を返すことを、機械で証明した。\n\nどんなデータについても、検査が合格を返したなら、別に定義した存在の条件が成立することを証明した。\n\nrefs_soundは、第三の主張に相当する。",
+            "第三の主張にも、保証されない事柄が三つある。第一に、「合格なら存在する」という保証から、「存在するなら合格する」という保証は導けない。不合格の原因が証拠の作成の失敗である場合、不合格から不存在は導けない。第二に、参照の一覧に漏れがないことは保証されない。入力を作成するプログラムが参照を一件抽出し損ねても、それ以外の全件の証明は以前と同じに通る。第三に、定理の結論に記された「存在」の定義が、検査と同じ誤解に基づいていれば、定理は正しくても目的に適合しない。省略された範囲に架空の枝番号が通るという報告は、定義についての例である[42]。"
+          ],
+          "conceptShort": [
+            "The Lean theorem refs_sound proves that every accepted reference points to a numbered statutory provision retained in the legal-text data.",
+            "Verification claims range from a program passing current data to a general theorem, and refs_sound makes the strongest, third kind of claim.",
+            "Even a general theorem like refs_sound does not guarantee completeness, reject all false references, or ensure that its definition matches the intended goal."
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

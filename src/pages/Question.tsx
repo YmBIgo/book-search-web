@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import { findPathById, type KnowledgeTree } from "../converter/tree";
+import { findPathById, searchNodes, type KnowledgeTree } from "../converter/tree";
 import BookLayout from "./BookLayout";
 
 type Props = {
@@ -10,6 +10,7 @@ type Props = {
 export default function Question({ tree }: Props) {
   const [searchParams] = useSearchParams();
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
 
   if (!tree.id) {
     return <BookLayout><p role="status">書籍データを読み込んでいます…</p></BookLayout>;
@@ -18,9 +19,13 @@ export default function Question({ tree }: Props) {
   const currentId = selectedId ?? searchParams.get("topic") ?? tree.id;
   const path = findPathById(tree, currentId) ?? [tree];
   const currentNode = path[path.length - 1];
+  const sortedChildren = [...currentNode.children].sort((a, b) =>
+    Math.min(...(a.segmentIds ?? []).map(Number)) - Math.min(...(b.segmentIds ?? []).map(Number))
+  );
   const parentNode = path.at(-2);
   const concepts = currentNode.conceptShort ?? [];
   const detailsUrl = `/results/${currentNode.id}`;
+  const searchResults = searchNodes(tree, query);
 
   return (
     <BookLayout>
@@ -28,6 +33,45 @@ export default function Question({ tree }: Props) {
         <p className="book-eyebrow">書籍を探索</p>
         <h1 id="book-title" lang="en">{tree.name}</h1>
         <p>気になるトピックをたどって、本の内容を掘り下げましょう。</p>
+      </section>
+
+      <section className="book-card book-search" aria-labelledby="node-search">
+        <h2 id="node-search"><label htmlFor="search-query">トピックを検索</label></h2>
+        <input
+          className="book-search-input"
+          id="search-query"
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="キーワードをスペースで区切って入力"
+        />
+        {query.trim() && (
+          <>
+            <p className="book-note" role="status">
+              {searchResults.length > 0 ? `検索結果 ${searchResults.length} 件（最大10件）` : "一致するトピックが見つかりませんでした。"}
+            </p>
+            {searchResults.length > 0 && (
+              <ul className="book-options">
+                {searchResults.map((node) => (
+                  <li key={node.id}>
+                    <button type="button" onClick={() => {
+                      setSelectedId(node.id);
+                      setQuery("");
+                    }}>
+                      <span>
+                        {node.name}
+                        {node.description && node.description !== node.name && (
+                          <small className="book-search-description">{node.description}</small>
+                        )}
+                      </span>
+                      <span className="book-option-arrow" aria-hidden="true">→</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
+        )}
       </section>
 
       <div className="book-grid">
@@ -72,7 +116,7 @@ export default function Question({ tree }: Props) {
             <>
               <p className="book-description">興味のある項目を選んでください。</p>
               <ul className="book-options">
-                {currentNode.children.map((child) => (
+                {sortedChildren.map((child) => (
                   <li key={child.id}>
                     <button type="button" onClick={() => setSelectedId(child.id)}>
                       <span lang="en">{child.name}</span>

@@ -132,6 +132,35 @@
   margin-bottom: .6rem;
 }
 
+.book-search {
+  margin-top: 1rem;
+}
+
+.book-search-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  margin-block: .75rem;
+  padding: .65rem .85rem;
+  border: 1px solid var(--book-line);
+  border-radius: 10px;
+  background: var(--book-bg);
+  color: var(--book-ink);
+  font: inherit;
+}
+
+.book-search-input::placeholder {
+  color: var(--book-muted);
+}
+
+.book-search-description {
+  display: block;
+  margin-top: .25rem;
+  color: var(--book-muted);
+  font-size: .85rem;
+  font-weight: 400;
+}
+
 .book-description {
   margin-top: .75rem;
   color: var(--book-muted);

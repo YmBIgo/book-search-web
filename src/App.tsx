@@ -9,7 +9,7 @@ function App() {
   const [tree, setTree] = useState<KnowledgeTree>({} as KnowledgeTree);
   useEffect(() => {
     async function fetchTree() {
-      const response = await fetch("/linuxBook/tree_531.json");
+      const response = await fetch("/lean/tree_7.json");
       const a = await response.json();
       const data = convertToKnowledgeTree(a);
       setTree(data);
